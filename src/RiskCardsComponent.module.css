@@ -1,0 +1,323 @@
+/* Enhanced tooltip styles for Risk Cards Component */
+.myClass {
+  text-align: center;
+}
+
+/* Info icon styling */
+.infoIconContainer {
+  position: relative;
+}
+
+.infoIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #E5E7EB;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: help;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.infoIcon:hover {
+  background: #D1D5DB;
+  color: #374151;
+  transform: scale(1.1);
+}
+
+/* Show tooltip on hover */
+.infoIconContainer:hover .tooltip {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Tooltip styles */
+.tooltip {
+  position: absolute;
+  top: 25px;
+  right: 0;
+  background: #1F2937;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+  min-width: 300px;
+  max-width: 400px;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  pointer-events: none;
+  border: 1px solid #374151;
+}
+
+.tooltip::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 12px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid #1F2937;
+}
+
+/* Ensure tooltips don't get cut off at screen edges */
+@media (max-width: 480px) {
+  .tooltip {
+    right: -50px;
+    min-width: 250px;
+    max-width: 280px;
+  }
+
+  .tooltip::before {
+    right: 62px;
+  }
+}
+
+/* Card hover effects enhancement */
+.cardContainer {
+  background: #FAFAFA;
+  border-left: 4px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+  position: relative;
+  z-index: 1;
+  scroll-margin-top: 20px;
+}
+
+.cardContainer:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+  z-index: 10;
+}
+
+/* Markdown-style formatting support in tooltips */
+.tooltip strong,
+.tooltip b {
+  font-weight: 600;
+  color: #F9FAFB;
+}
+
+.tooltip em,
+.tooltip i {
+  font-style: italic;
+  color: #D1D5DB;
+}
+
+/* Better text formatting for sample size info */
+.tooltip .sampleSize {
+  background: rgba(55, 65, 81, 0.5);
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin: 4px 0;
+  border-left: 2px solid #6B7280;
+}
+
+/* Drivers dropdown styling */
+.driversDropdown {
+  transition: all 0.2s ease;
+}
+
+.driversSummary {
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.driversSummary:hover {
+  background: #F9FAFB !important;
+  border-color: #D1D5DB !important;
+}
+
+/* Plus icon styling */
+.plusIcon {
+  display: inline-block;
+  font-weight: bold;
+  font-size: 14px;
+  margin-right: 4px;
+  transition: transform 0.2s ease;
+  color: #0070F3;
+}
+
+/* Change plus to minus when details is open */
+.driversDropdown[open] .plusIcon {
+  transform: rotate(45deg);
+}
+
+.driversDropdown[open] .driversSummary {
+  background: #F3F4F6 !important;
+  border-color: #D1D5DB !important;
+}
+
+/* Card row styles */
+.cardRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: space-between;
+}
+
+.rowLeft {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.headline {
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.impact {
+  font-size: 17px;
+  font-weight: 700;
+  color: #FF4136;
+  letter-spacing: -0.25px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.button {
+  color: #0070f3;
+  background: #E6F0FF;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.button:hover {
+  background: #CCE0FF;
+}
+
+.tabBar {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab {
+  flex: 1;
+  min-width: calc(50% - 4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  position: relative;
+  cursor: pointer;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4B5563;
+  padding: 6px 12px;
+  background: #F9FAFB;
+  border-radius: 4px;
+  border: 1px solid #E5E7EB;
+  user-select: none;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tab:hover {
+  background: #F3F4F6;
+}
+
+.tabActive {
+  background: #FFF;
+  border-color: #3B82F6;
+  color: #3B82F6;
+}
+
+.tabContent {
+  display: none;
+  width: 100%;
+  padding: 8px;
+  margin-top: 8px;
+  border: 1px solid #E5E7EB;
+  border-radius: 4px;
+}
+
+.tabContentShow {
+  display: block;
+}
+
+.muted {
+  font-size: 12.5px;
+  color: #666;
+  margin-bottom: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.driversTitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6B7280;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.driversList {
+  margin: 0 0 4px 14px;
+  padding: 0;
+  font-size: 12.5px;
+  list-style: none;
+}
+
+.driver {
+  margin-bottom: 4px;
+  color: #4B5563;
+}
+
+/* Streaming indicator */
+.streamingIndicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3B82F6;
+  margin-left: 6px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+

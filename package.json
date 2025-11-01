@@ -1,0 +1,37 @@
+{
+  "name": "risk-cards-component-library",
+  "version": "1.0.0",
+  "description": "Retool custom component library for risk surfacing engine with live streaming support",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "npx retool-ccl dev",
+    "deploy": "npx retool-ccl deploy"
+  },
+  "keywords": [
+    "retool",
+    "custom-component"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@tryretool/custom-component-support": "latest",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "retoolCustomComponentLibraryConfig": {
+    "name": "RiskCardsLibrary",
+    "label": "Risk Cards Library",
+    "description": "Risk Card with AI Summary streaming",
+    "entryPoint": "src/index.tsx",
+    "outputPath": "dist"
+  }
+}

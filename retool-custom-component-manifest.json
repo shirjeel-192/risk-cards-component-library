@@ -1,0 +1,42 @@
+{
+  "customComponentSupportVersion": "2",
+  "components": {
+    "RiskCardsComponent": {
+      "name": "Risk Cards Component",
+      "model": [
+        {
+          "name": "risks",
+          "type": "array"
+        },
+        {
+          "name": "targetRemaining",
+          "type": "number"
+        },
+        {
+          "name": "aiSummaryRaw",
+          "type": "string"
+        },
+        {
+          "name": "filters",
+          "type": "object"
+        },
+        {
+          "name": "investigatePayload",
+          "inspector": "hidden",
+          "type": "object"
+        },
+        {
+          "name": "aiSummaryPayload",
+          "inspector": "hidden",
+          "type": "object"
+        }
+      ],
+      "events": [
+        "investigateClick",
+        "aiSummaryClick"
+      ],
+      "defaultHeight": 5,
+      "defaultWidth": 2
+    }
+  }
+}
